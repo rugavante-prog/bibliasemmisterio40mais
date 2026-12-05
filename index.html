@@ -63,7 +63,7 @@ h2{font-size:24px;color:var(--fg)}
 .car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:20px -20px 0;padding:0 20px 12px;scrollbar-width:none;overscroll-behavior-x:contain}
 .car::-webkit-scrollbar{display:none}
 .car:has(.slide:only-child){justify-content:center}
-.slide{flex:0 0 74vw;max-width:320px;scroll-snap-align:center;background:var(--card);border-radius:24px;padding:16px;box-shadow:var(--shadow-soft)}
+.slide{flex:0 0 86vw;max-width:440px;scroll-snap-align:center;background:var(--card);border-radius:24px;padding:16px;box-shadow:var(--shadow-soft)}
 .slide .ph{aspect-ratio:3/2}
 .mimg{width:100%;height:auto;border-radius:16px;border:1px solid var(--border);background:var(--card)}
 .slide p{margin-top:16px;font-size:14px;color:var(--fg)}
@@ -377,7 +377,7 @@ var VALOR={completo:37,basico:19.9};
 /* Carrossel: [emoji, categoria, subtítulo, [[nº do mapa, título], ...]] */
 var G=[
 ["📖","Organização da Bíblia","Pra nunca mais se perder",[[1,"Como a Bíblia está organizada"],[2,"Antigo x Novo Testamento"],[3,"Os livros e suas divisões"],[4,"Como achar capítulo e versículo"],[5,"Quem escreveu cada livro"]]],
-["🌅","Criação e Patriarcas","O começo de tudo",[[6,"A Criação"],[7,"Adão e Eva"],[8,"Noé e o dilúvio"],[9,"Abraão"],[10,"Isaque e Jacó"]]],
+["🌅","Criação e Patriarcas","O começo de tudo",[[6,"A Criação"],[7,"Adão e Eva"],[8,"Noé e o dilúvio"],[9,"Abraão, Isaque e Jacó"],[10,"José do Egito"]]],
 ["🔥","Moisés, Reis e Profetas","A história do povo de Deus",[[11,"Moisés e o Êxodo"],[12,"Os 10 mandamentos"],[13,"Josué e a terra prometida"],[14,"Os juízes"],[15,"Davi"]]],
 ["✝️","Vida de Jesus","Do nascimento à ressurreição",[[16,"Nascimento de Jesus"],[17,"Batismo e tentação"],[18,"Os milagres"],[19,"As parábolas"],[20,"O Sermão da Montanha"]]],
 ["🕊️","Igreja Primitiva e Apocalipse","A fé se espalha",[[21,"Os apóstolos"],[22,"Pentecostes"],[23,"Pedro"],[24,"Paulo e suas viagens"],[25,"As cartas"]]]
@@ -399,7 +399,7 @@ var B=[
 ];
 function e(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 
-var h="";G.forEach(function(g,gi){h+='<div class="group"><h3>'+g[0]+' '+e(g[1])+'</h3><p>'+e(g[2])+'</p><div class="car" id="c'+gi+'">';g[3].forEach(function(m){var n=String(m[0]).padStart(2,"0"),src='img/mapas/mapa-'+n+'.webp?v=1';h+='<div class="slide"><img class="mimg" data-ph="'+src+'" src="'+src+'" width="640" height="960" alt="Mapa visual da Bíblia: '+e(m[1])+'" loading="lazy" decoding="async"><p>'+e(m[1])+'</p></div>'});h+='</div>'+(g[3].length>1?'<div class="arrows"><button type="button" data-c="c'+gi+'" data-d="-1" aria-label="Ver mapas anteriores">‹</button><button type="button" data-c="c'+gi+'" data-d="1" aria-label="Ver mais mapas">›</button></div>':'')+'</div>'});
+var h="";G.forEach(function(g,gi){h+='<div class="group"><h3>'+g[0]+' '+e(g[1])+'</h3><p>'+e(g[2])+'</p><div class="car" id="c'+gi+'">';g[3].forEach(function(m){var n=String(m[0]).padStart(2,"0"),src='img/mapas/mapa-'+n+'.webp?v=1';h+='<div class="slide"><img class="mimg" data-ph="'+src+'" src="'+src+'" width="960" height="640" alt="Mapa visual da Bíblia: '+e(m[1])+'" loading="lazy" decoding="async"><p>'+e(m[1])+'</p></div>'});h+='</div>'+(g[3].length>1?'<div class="arrows"><button type="button" data-c="c'+gi+'" data-d="-1" aria-label="Ver mapas anteriores">‹</button><button type="button" data-c="c'+gi+'" data-d="1" aria-label="Ver mais mapas">›</button></div>':'')+'</div>'});
 document.getElementById("groups").innerHTML=h;
 document.getElementById("groups").addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;var c=document.getElementById(b.dataset.c),s=c.firstElementChild,d=+b.dataset.d;if(!s)return;var max=c.scrollWidth-c.clientWidth,step=s.offsetWidth+16;if(d>0&&c.scrollLeft>=max-4){c.scrollTo({left:0,behavior:"smooth"});return}if(d<0&&c.scrollLeft<=4){c.scrollTo({left:max,behavior:"smooth"});return}c.scrollTo({left:Math.max(0,Math.min(max,c.scrollLeft+step*d)),behavior:"smooth"})});
 
